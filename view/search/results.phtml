@@ -57,6 +57,9 @@ $thumbnailType = $searchConfig->subSetting('results', 'thumbnail_type', 'medium'
         if (count($resource_ids) < $setting('bulkexport_limit')) {
             echo $this->bulkExport($resource_ids, ['format' => 'csv', 'label' => 'Download CSV']);
         }
+        else{
+            echo "<span>Please narrow your search to {$setting('bulkexport_limit')} results or fewer to access metadata download and bulk export options.</span>";
+        }
         ?>
     </div>
 <?php endif; ?>
